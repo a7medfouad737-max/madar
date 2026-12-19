@@ -246,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;background:var(--cre
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="eyebrow">جوه مدار</div>
-        <h2>خمس شاشات بتقول لك كل حاجة</h2>
+        <h2>خمس شاشات من جوه مدار</h2>
         <p>من أول ما تفتحه، لمحاضرتك الحالية، للخطوة اللي بتذاكرها، للمراجعة اللي بترجعلك في وقتها.</p>
       </div>
       <div class="gal reveal">
@@ -350,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;background:var(--cre
               تحميل ملف التثبيت (APK)
             </a>
             <div class="dl-note">أندرويد · الإصدار الأول</div>
-            <div id="apknote" hidden>ملف التثبيت لسه بيتجهّز. الرابط ده هو اللي هتلاقي النسخة الأولى عليه أول ما تخلص.</div>
+            <div id="apknote" hidden>ملف التثبيت لسه بيتجهّز، والزرار ده هو اللي هينزّله أول ما يبقى جاهز.</div>
           </div>
         </div>
         <div>
@@ -401,10 +401,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;background:var(--cre
 })();
 (function(){
   var ready=null,btn=document.getElementById('dl'),note=document.getElementById('apknote');
-  fetch('madar.apk',{method:'HEAD'}).then(function(r){ready=r.ok;}).catch(function(){ready=true;})
-    .then(function(){if(ready===false&&note)note.hidden=false;});
-  if(btn)btn.addEventListener('click',function(e){
-    if(ready===false){e.preventDefault();note.hidden=false;note.scrollIntoView({block:'center',behavior:'smooth'});}
+  if(!btn)return;
+  btn.addEventListener('click',function(e){
+    e.preventDefault();
+    if(ready===true){location.href='madar.apk';return;}
+    var go=function(){ if(ready){location.href='madar.apk';} else {note.hidden=false;note.scrollIntoView({block:'center',behavior:'smooth'});} };
+    fetch('madar.apk',{method:'HEAD'}).then(function(r){ready=r.ok;}).catch(function(){ready=true;}).then(go);
   });
 })();
 </script>
